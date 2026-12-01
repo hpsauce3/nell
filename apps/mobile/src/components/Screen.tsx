@@ -5,8 +5,16 @@ import type { ReactNode } from "react";
 import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-/** A scrolling, keyboard-aware page in the given mode. */
-export function Screen({ mode, children }: { mode: Mode; children: ReactNode }) {
+/** A scrolling, keyboard-aware page in the given mode, with an optional fixed footer (e.g. the caree's bottom bar). */
+export function Screen({
+  mode,
+  children,
+  footer,
+}: {
+  mode: Mode;
+  children: ReactNode;
+  footer?: ReactNode;
+}) {
   return (
     <ModeProvider mode={mode}>
       <SafeAreaView style={{ flex: 1, backgroundColor: colors.ground }}>
@@ -20,6 +28,7 @@ export function Screen({ mode, children }: { mode: Mode; children: ReactNode }) 
           >
             {children}
           </ScrollView>
+          {footer}
         </KeyboardAvoidingView>
       </SafeAreaView>
     </ModeProvider>

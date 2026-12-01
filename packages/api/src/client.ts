@@ -9,13 +9,21 @@ export interface NellClientOptions {
   publishableKey: string;
   /** Where the session is kept: AsyncStorage on mobile, localStorage/cookies on web. */
   storage?: SupportedStorage;
+  /** Optional fetch override (the mobile app uses one to simulate being offline in development). */
+  fetch?: typeof fetch;
 }
 
-export function createNellClient({ url, publishableKey, storage }: NellClientOptions): NellClient {
+export function createNellClient({
+  url,
+  publishableKey,
+  storage,
+  fetch,
+}: NellClientOptions): NellClient {
   if (publishableKey.startsWith("sb_secret_")) {
     throw new Error("A secret key must never be used in a client app.");
   }
   return createClient<Database>(url, publishableKey, {
+    ...(fetch ? { global: { fetch } } : {}),
     auth: {
       flowType: "pkce",
       storage,
