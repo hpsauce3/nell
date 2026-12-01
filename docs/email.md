@@ -9,6 +9,11 @@ and only to members of the Supabase organisation.
 
 The apps never talk to Brevo. Only Supabase holds the SMTP key.
 
+> **Status (1 Dec 2026): not active yet.** We're waiting until the name and brand are settled, so there's
+> no domain yet. Development uses Supabase's built-in sender: about 2 emails an hour, only to Supabase org
+> members. Use the 6-digit code or "I already have a code" to stay within that. Do the setup below before
+> inviting anyone outside the Supabase team (beta carers, other family members).
+
 ## One-time setup (owner)
 
 ### 1. A domain Nell owns
