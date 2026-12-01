@@ -18,7 +18,8 @@ export default function CarerToday() {
   }, [circleId]);
 
   async function signOut() {
-    await supabase.auth.signOut();
+    // This phone only. The default ("global") would also sign the carer out on their laptop and other devices.
+    await supabase.auth.signOut({ scope: "local" });
     router.replace("/");
   }
 
