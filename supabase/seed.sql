@@ -1,0 +1,1 @@
+-- Local dev seed, loaded by `supabase db reset`. Demo circle (Margaret, Sarah) lands with N-005.
