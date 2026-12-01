@@ -71,3 +71,10 @@ export async function verifyEmailCode(
   const { error } = await client.auth.verifyOtp({ email: email.trim(), token, type: "email" });
   if (error) throw error;
 }
+
+/** True when Supabase refused to send another email yet (per-request cooldown or hourly cap). */
+export function isEmailRateLimited(error: unknown): boolean {
+  if (typeof error !== "object" || error === null) return false;
+  const e = error as { status?: unknown; code?: unknown };
+  return e.status === 429 || e.code === "over_email_send_rate_limit";
+}
