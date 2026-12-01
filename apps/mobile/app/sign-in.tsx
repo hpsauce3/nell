@@ -133,6 +133,11 @@ export default function SignIn() {
           setSentTo(email.trim());
         }}
       />
+      <Button
+        label={carer.enterCode.link}
+        variant="quiet"
+        onPress={() => router.push("/pair-code")}
+      />
       {__DEV__ ? (
         <Link href="/dev/ui" style={{ padding: 12 }}>
           UI preview (dev only)

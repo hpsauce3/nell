@@ -11,4 +11,14 @@ export {
   type AuthCallback,
 } from "./auth.js";
 export { getMyCircles, createCircleForCaree, type MyCircle, type NewCircle } from "./circles.js";
+export {
+  normalisePairingCode,
+  formatPairingCode,
+  isCareeDevice,
+  issuePairingLink,
+  redeemPairingCode,
+  getCareeHome,
+  type PairingLink,
+  type CareeHome,
+} from "./pairing.js";
 export type { Session } from "@supabase/supabase-js";

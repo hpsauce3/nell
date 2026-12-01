@@ -457,6 +457,62 @@ export type Database = {
           },
         ]
       }
+      pairing_link: {
+        Row: {
+          circle_id: string
+          code_hash: string
+          created_at: string
+          created_by: string | null
+          expires_at: string
+          id: string
+          used_at: string | null
+          used_device_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          circle_id: string
+          code_hash: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string
+          id?: string
+          used_at?: string | null
+          used_device_id?: string | null
+        }
+        Update: {
+          circle_id?: string
+          code_hash?: string
+          created_at?: string
+          created_by?: string | null
+          expires_at?: string
+          id?: string
+          used_at?: string | null
+          used_device_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pairing_link_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circle"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pairing_link_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pairing_link_used_device_id_fkey"
+            columns: ["used_device_id"]
+            isOneToOne: false
+            referencedRelation: "caree_device"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       person: {
         Row: {
           auth_user_id: string | null
@@ -673,6 +729,14 @@ export type Database = {
         }
         Returns: string
       }
+      issue_pairing_link: {
+        Args: { p_circle_id: string }
+        Returns: {
+          code: string
+          expires_at: string
+        }[]
+      }
+      redeem_pairing_link: { Args: { p_code: string }; Returns: string }
     }
     Enums: {
       circle_role: "caree" | "family_owner" | "family" | "agency"
