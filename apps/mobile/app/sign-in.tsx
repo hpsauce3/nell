@@ -1,0 +1,81 @@
+import { sendMagicLink } from "@nell/api";
+import { carer } from "@nell/copy";
+import { Body, Button, Heading, TextField } from "@nell/ui/native";
+import * as Linking from "expo-linking";
+import { Link } from "expo-router";
+import { useState } from "react";
+import { Screen } from "../src/components/Screen";
+import { supabase } from "../src/lib/supabase";
+
+const looksLikeEmail = (s: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.trim());
+
+export default function SignIn() {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState<string>();
+  const [sending, setSending] = useState(false);
+  const [sentTo, setSentTo] = useState<string>();
+
+  async function send() {
+    if (!looksLikeEmail(email)) {
+      setError(carer.signIn.invalidEmail);
+      return;
+    }
+    setError(undefined);
+    setSending(true);
+    try {
+      // nell://auth/callback in a build; exp://<host>/--/auth/callback in Expo Go.
+      await sendMagicLink(supabase, email, Linking.createURL("auth/callback"));
+      setSentTo(email.trim());
+    } catch {
+      setError(carer.signIn.failed);
+    } finally {
+      setSending(false);
+    }
+  }
+
+  if (sentTo) {
+    return (
+      <Screen mode="carer">
+        <Heading level="title">{carer.signIn.sentTitle}</Heading>
+        <Body>{carer.signIn.sent(sentTo)}</Body>
+        <Button
+          label={carer.signIn.useDifferentEmail}
+          variant="quiet"
+          onPress={() => setSentTo(undefined)}
+        />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen mode="carer">
+      <Heading level="title">{carer.signIn.title}</Heading>
+      <Body color="muted">{carer.signIn.intro}</Body>
+      <TextField
+        label={carer.signIn.emailLabel}
+        placeholder={carer.signIn.emailPlaceholder}
+        value={email}
+        onChangeText={setEmail}
+        keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
+        autoComplete="email"
+        textContentType="emailAddress"
+        returnKeyType="send"
+        onSubmitEditing={send}
+        error={error}
+      />
+      <Button
+        label={sending ? carer.signIn.sending : carer.signIn.send}
+        onPress={send}
+        disabled={sending}
+        block
+      />
+      {__DEV__ ? (
+        <Link href="/dev/ui" style={{ padding: 12 }}>
+          UI preview (dev only)
+        </Link>
+      ) : null}
+    </Screen>
+  );
+}

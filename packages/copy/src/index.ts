@@ -38,6 +38,43 @@ export const carer = {
     notYet: (careeLabel: string) => `${careeLabel} hasn't said hello this morning`,
     claimCall: "I'll call her now",
   },
+  signIn: {
+    title: "Welcome to Nell",
+    intro: "Nell helps you look after someone, together with the rest of the family.",
+    emailLabel: "Your email",
+    emailPlaceholder: "you@example.com",
+    send: "Send me a sign-in link",
+    sending: "Sending…",
+    sentTitle: "Check your email",
+    sent: (email: string) => `We've sent a link to ${email}. Open it on this phone to sign in.`,
+    useDifferentEmail: "Use a different email",
+    invalidEmail: "That doesn't look like an email address.",
+    failed: "We couldn't send the link. Please try again in a minute.",
+  },
+  callback: {
+    signingIn: "Signing you in…",
+    failed: "That link didn't work. It may have expired. Please ask for a new one.",
+    tryAgain: "Back to sign in",
+  },
+  setup: {
+    title: "Who are you looking after?",
+    yourName: "Your first name",
+    yourNameHint: "What they call you, like Sarah",
+    theirName: "Their first name",
+    theirNameHint: "Like Margaret",
+    theirLabel: "What do you call them?",
+    theirLabelHint: "Like Mum or Dad. You can leave this blank.",
+    save: "Continue",
+    saving: "Setting up…",
+    missing: "Please fill in both names.",
+    failed: "Something went wrong. Please try again.",
+  },
+  today: {
+    empty: (careeLabel: string) => `Nothing here for ${careeLabel} yet.`,
+    nextStep: (careeLabel: string) =>
+      `Next, you'll send Nell to ${careeLabel}'s phone. Then you'll see how ${careeLabel} is getting on here.`,
+    signOut: "Sign out",
+  },
 } as const;
 
 export const safety = {

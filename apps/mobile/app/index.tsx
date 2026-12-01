@@ -1,34 +1,68 @@
-// Placeholder caree home. Real "Your day" lands in N-007.
-import { caree } from "@nell/copy";
+// Decides where to start: sign in → set up a circle → that circle's Today.
+// (Caree mode via pairing arrives in N-006.)
+import { getMyCircles, type MyCircle } from "@nell/api";
+import { carer } from "@nell/copy";
 import { colors } from "@nell/ui";
-import { Heading, ModeProvider } from "@nell/ui/native";
-import { Link } from "expo-router";
-import { StatusBar } from "expo-status-bar";
-import { StyleSheet, View } from "react-native";
+import { Body, Button } from "@nell/ui/native";
+import { Redirect } from "expo-router";
+import { useEffect, useState } from "react";
+import { ActivityIndicator, View } from "react-native";
+import { Screen } from "../src/components/Screen";
+import { useSession } from "../src/lib/session";
+import { supabase } from "../src/lib/supabase";
 
-export default function YourDay() {
-  return (
-    <ModeProvider mode="caree">
-      <View style={styles.container}>
-        <Heading level="title">{caree.home.title}</Heading>
-        {__DEV__ ? (
-          <Link href="/dev/ui" style={styles.devLink}>
-            UI preview (dev only)
-          </Link>
-        ) : null}
-        <StatusBar style="dark" />
+type Loaded = { userId: string; circles: MyCircle[] } | { userId: string; failed: true };
+
+export default function Start() {
+  const session = useSession();
+  const userId = session?.user.id;
+  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!userId) return;
+    let live = true;
+    getMyCircles(supabase)
+      .then((circles) => live && setLoaded({ userId, circles }))
+      .catch(() => live && setLoaded({ userId, failed: true }));
+    return () => {
+      live = false;
+    };
+  }, [userId, attempt]);
+
+  if (session === null) return <Redirect href="/sign-in" />;
+
+  // Ignore results that belong to a previous user.
+  const current = loaded && loaded.userId === userId ? loaded : null;
+  if (current && "failed" in current) {
+    return (
+      <Screen mode="carer">
+        <Body>{carer.setup.failed}</Body>
+        <Button
+          label={carer.callback.tryAgain}
+          onPress={() => {
+            setLoaded(null);
+            setAttempt((n) => n + 1);
+          }}
+        />
+      </Screen>
+    );
+  }
+  if (!current) {
+    return (
+      <View
+        style={{
+          flex: 1,
+          alignItems: "center",
+          justifyContent: "center",
+          backgroundColor: colors.ground,
+        }}
+      >
+        <ActivityIndicator color={colors.primary} size="large" />
       </View>
-    </ModeProvider>
-  );
+    );
+  }
+  const first = current.circles[0];
+  if (!first) return <Redirect href="/setup" />;
+  return <Redirect href={`/carer/${first.circleId}`} />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: colors.ground,
-    alignItems: "center",
-    justifyContent: "center",
-    gap: 24,
-  },
-  devLink: { color: colors.primary, fontSize: 18, padding: 12 },
-});
