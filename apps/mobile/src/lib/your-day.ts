@@ -5,7 +5,14 @@
 //   - On reconnect or returning to the foreground: send the queue, then refresh the list.
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import NetInfo from "@react-native-community/netinfo";
-import { applyPending, getCareeHome, getDayTasks, type CareeHome, type DayTask } from "@nell/api";
+import {
+  applyPending,
+  getCareeHome,
+  getDayTasks,
+  watchCircleDay,
+  type CareeHome,
+  type DayTask,
+} from "@nell/api";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { onDevOfflineChange } from "./dev-network";
@@ -77,6 +84,12 @@ export function useYourDay(circleId: string | undefined, timezone: string): Your
       live = false;
     };
   }, [circleId, day, sync]);
+
+  // Live: a carer adds a task (or anyone ticks one) → refresh within a moment.
+  useEffect(() => {
+    if (!circleId) return;
+    return watchCircleDay(supabase, circleId, () => void refresh());
+  }, [circleId, refresh]);
 
   // Send the queue on reconnect / foreground; refresh after anything gets through.
   useEffect(() => {
