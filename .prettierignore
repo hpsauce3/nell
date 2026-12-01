@@ -6,3 +6,4 @@ dist
 pnpm-lock.yaml
 docs
 CLAUDE.md
+packages/domain/src/database.types.ts
