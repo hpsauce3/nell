@@ -279,3 +279,4 @@ A check-in at any point moves it to `resolved`. "I need help" starts at `circle_
 - Proxy consent when the caree lacks capacity (family owner vs LPA holder vs agency) — needs legal advice.
 - Managed Supabase vs self-run Postgres on AWS London for large council deals (keep migrations portable).
 - Name check: trademark and app-store availability for "Nell".
+- Hosting region: the dev Supabase project is in Ireland (eu-west-1), chosen 1 Dec 2026 for now. Supabase can't change a project's region, so moving to London means a new project and a data migration. Decide before real carees' data goes in.
