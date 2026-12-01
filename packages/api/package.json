@@ -12,11 +12,16 @@
     }
   },
   "dependencies": {
-    "@nell/domain": "workspace:*"
+    "@nell/domain": "workspace:*",
+    "@supabase/supabase-js": "^2.120.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "lint": "eslint src"
+    "lint": "eslint src",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.7"
   }
 }

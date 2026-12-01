@@ -1,2 +1,14 @@
-// Typed Supabase client + realtime helpers. Filled in once N-002 generates DB types.
+// Typed Supabase client and the calls the apps make. Apps never build queries inline.
 export type { CircleRole, ConsentTopic, Mood, TaskSource } from "@nell/domain";
+export { createNellClient, type NellClient, type NellClientOptions } from "./client.js";
+export {
+  parseAuthCallback,
+  sendMagicLink,
+  exchangeCodeFromUrl,
+  normaliseEmailCode,
+  verifyEmailCode,
+  isEmailRateLimited,
+  type AuthCallback,
+} from "./auth.js";
+export { getMyCircles, createCircleForCaree, type MyCircle, type NewCircle } from "./circles.js";
+export type { Session } from "@supabase/supabase-js";

@@ -29,6 +29,7 @@ Nell is a friendly, voice-first assistant for older people ("carees") and the pe
 6. **Nell's voice:** warm, short sentences, never claims to be human, never diagnoses or gives treatment advice, points to 111/999 when appropriate. Home-help steps only from manufacturer guidance; never electrics, gas, ladders, heavy lifting.
 7. All strings go through `packages/copy`; screen text and spoken text must match.
 8. UK data residency: don't add a vendor or region outside UK/EU without flagging it.
+   Approved vendors so far: Supabase (Ireland), **Brevo** (EU, France) for auth emails via Supabase custom SMTP — chosen but **not yet active** (waiting on a domain); dev uses Supabase's built-in sender. See `docs/email.md`.
 
 ## Access model (N-003)
 - Helpers in schema `private` (not exposed by the API): `current_person_id`, `circle_role_of`, `is_circle_member`, `is_family`, `is_family_owner`, `is_assigned_agency_staff`, `is_caree_device`, `can_see_person`, `can_see_workspace`.
