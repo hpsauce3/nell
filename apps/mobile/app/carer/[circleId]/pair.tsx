@@ -4,15 +4,16 @@ import { carer } from "@nell/copy";
 import { colors } from "@nell/ui";
 import { Body, Button, Card, Heading } from "@nell/ui/native";
 import * as Linking from "expo-linking";
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, Share, View } from "react-native";
 import QRCode from "react-native-qrcode-svg";
 import { Screen } from "../../../src/components/Screen";
+import { useCircleId } from "../../../src/lib/circle";
 import { supabase } from "../../../src/lib/supabase";
 
 export default function PairPhone() {
-  const { circleId } = useLocalSearchParams<{ circleId: string }>();
+  const circleId = useCircleId();
   const [label, setLabel] = useState("");
   const [link, setLink] = useState<PairingLink>();
   const [failed, setFailed] = useState(false);

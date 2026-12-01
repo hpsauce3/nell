@@ -1,26 +1,14 @@
-// Carer mode for one circle: Today and Her day tabs (Follow-ups and Circle arrive in Phase 1).
-// "pair" and "add-task" are screens reached from buttons, not tabs.
-import { carer } from "@nell/copy";
-import { colors, nativeFonts } from "@nell/ui";
-import { Tabs } from "expo-router";
+// Carer mode for one circle: the Today / Her day tabs, with "pair" and "add-task" opening on top
+// (so Back returns to where you were). The circle id is shared by context because tab presses
+// don't carry the [circleId] segment's param to sibling tabs.
+import { Stack, useLocalSearchParams } from "expo-router";
+import { CircleIdContext } from "../../../src/lib/circle";
 
-export default function CircleTabs() {
+export default function CircleLayout() {
+  const { circleId } = useLocalSearchParams<{ circleId: string }>();
   return (
-    <Tabs
-      screenOptions={{
-        headerShown: false,
-        tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.muted,
-        tabBarStyle: { backgroundColor: colors.ground, borderTopColor: colors.border },
-        tabBarLabelStyle: { fontFamily: nativeFonts.bodySemiBold, fontSize: 15 },
-        tabBarIconStyle: { display: "none" },
-        tabBarItemStyle: { justifyContent: "center", minHeight: 44 },
-      }}
-    >
-      <Tabs.Screen name="index" options={{ title: carer.tabs.today }} />
-      <Tabs.Screen name="her-day" options={{ title: carer.tabs.herDay }} />
-      <Tabs.Screen name="pair" options={{ href: null }} />
-      <Tabs.Screen name="add-task" options={{ href: null }} />
-    </Tabs>
+    <CircleIdContext.Provider value={circleId}>
+      <Stack screenOptions={{ headerShown: false }} />
+    </CircleIdContext.Provider>
   );
 }

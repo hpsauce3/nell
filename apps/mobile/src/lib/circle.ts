@@ -1,6 +1,13 @@
 import { getMyCircles, type MyCircle } from "@nell/api";
-import { useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "./supabase";
+
+/** The circle the carer is looking at, provided by app/carer/[circleId]/_layout.tsx. */
+export const CircleIdContext = createContext<string>("");
+
+export function useCircleId(): string {
+  return useContext(CircleIdContext);
+}
 
 /** The carer's view of one circle (labels and the caree's name). undefined while loading. */
 export function useMyCircle(circleId: string | undefined): MyCircle | null | undefined {

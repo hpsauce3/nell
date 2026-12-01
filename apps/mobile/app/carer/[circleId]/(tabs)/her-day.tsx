@@ -3,16 +3,16 @@ import { getDayTasks, watchCircleDay, type DayTask } from "@nell/api";
 import { carer } from "@nell/copy";
 import { colors } from "@nell/ui";
 import { Body, Button, Card, Heading, TaskRow } from "@nell/ui/native";
-import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
-import { Screen } from "../../../src/components/Screen";
-import { sourceLabel, timeLabel } from "../../../src/lib/task-labels";
-import { useMyCircle } from "../../../src/lib/circle";
-import { supabase } from "../../../src/lib/supabase";
+import { Screen } from "../../../../src/components/Screen";
+import { sourceLabel, timeLabel } from "../../../../src/lib/task-labels";
+import { useCircleId, useMyCircle } from "../../../../src/lib/circle";
+import { supabase } from "../../../../src/lib/supabase";
 
 export default function HerDay() {
-  const { circleId } = useLocalSearchParams<{ circleId: string }>();
+  const circleId = useCircleId();
   const circle = useMyCircle(circleId);
   const [tasks, setTasks] = useState<DayTask[]>();
 

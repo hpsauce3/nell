@@ -9,7 +9,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 import { Switch, View } from "react-native";
 import { Screen } from "../../../src/components/Screen";
-import { useMyCircle } from "../../../src/lib/circle";
+import { useCircleId, useMyCircle } from "../../../src/lib/circle";
 import { supabase } from "../../../src/lib/supabase";
 
 type When = "today" | "tomorrow" | "anytime";
@@ -71,19 +71,22 @@ function Toggle({
 }
 
 export default function AddTask() {
-  const params = useLocalSearchParams<{ circleId: string; title?: string }>();
-  const circleId = params.circleId;
+  const params = useLocalSearchParams<{ title?: string }>();
+  const circleId = useCircleId();
   const circle = useMyCircle(circleId);
   const label = circle?.careeLabel ?? "";
   const name = circle?.careeName || label;
 
   const [title, setTitle] = useState(params.title ?? "");
-  const [when, setWhen] = useState<When>("today");
+  // Default to the next whole hour; late at night that's tomorrow, not a time already past today.
   const [time, setTime] = useState(() => {
     const d = new Date();
     d.setHours(d.getHours() + 1, 0, 0, 0);
     return d;
   });
+  const [when, setWhen] = useState<When>(() =>
+    time.getDate() === new Date().getDate() ? "today" : "tomorrow",
+  );
   const [repeatKind, setRepeatKind] = useState<RepeatKind>("once");
   const [days, setDays] = useState<Weekday[]>([]);
   const [askToTick, setAskToTick] = useState(true);
@@ -101,7 +104,7 @@ export default function AddTask() {
     return d;
   }, [when, time]);
 
-  const spoken = caree.reminder(name, midSentence(title) || "…");
+  const spoken = caree.reminder(name, midSentence(title));
 
   function chooseRepeat(kind: RepeatKind) {
     setRepeatKind(kind);
@@ -215,7 +218,7 @@ export default function AddTask() {
         <Body size="small" color="info">
           {carer.addTask.preview}
         </Body>
-        <Body weight="semibold">“{spoken}”</Body>
+        <Body weight="semibold">{title.trim() ? `“${spoken}”` : "…"}</Body>
       </Card>
 
       {error && error !== carer.addTask.missingTitle ? (
