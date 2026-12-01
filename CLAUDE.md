@@ -9,7 +9,7 @@ Nell is a friendly, voice-first assistant for older people ("carees") and the pe
 - `apps/web` — Next.js (App Router) for agencies and carers on a laptop.
 - `apps/worker` — Node service: timers, escalations, reminders, push, calls, calendar sync. Postgres-backed job queue.
 - `services/nell` — Nell voice/AI service (speech in/out, safety check, LLM reply, topic tagging vs consent). Apps never call model vendors directly.
-- Backend: Supabase (Postgres + Auth + Realtime + Storage), **London region**. Business rules in SQL functions; access in **row-level security**.
+- Backend: Supabase (Postgres + Auth + Realtime + Storage), hosted in **Ireland (eu-west-1) for now**, project ref `enevazxwjdmyiptnqxfl`. London (eu-west-2) is still the target; see `docs/HANDOFF.md` §13. Business rules in SQL functions; access in **row-level security**.
 - Shared packages: `packages/domain` (types + rules), `packages/api` (typed client + realtime), `packages/ui` (tokens + components), `packages/copy` (every user-facing and spoken string).
 
 ## Commands
