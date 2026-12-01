@@ -47,3 +47,27 @@ export async function exchangeCodeFromUrl(client: NellClient, url: string): Prom
   const { error: exchangeError } = await client.auth.exchangeCodeForSession(code);
   if (exchangeError) throw exchangeError;
 }
+
+/**
+ * Tidy a typed or pasted email code: keep digits only ("123 456" → "123456").
+ * Returns undefined unless it's 6–10 digits (Supabase's configurable OTP length).
+ */
+export function normaliseEmailCode(input: string): string | undefined {
+  const digits = input.replace(/\D/g, "");
+  return digits.length >= 6 && digits.length <= 10 ? digits : undefined;
+}
+
+/**
+ * Sign in with the code from the email instead of the link (e.g. the email was opened on a laptop).
+ * `type: "email"` covers both first sign-up and returning sign-in.
+ */
+export async function verifyEmailCode(
+  client: NellClient,
+  email: string,
+  code: string,
+): Promise<void> {
+  const token = normaliseEmailCode(code);
+  if (!token) throw new Error("The code should be 6 digits.");
+  const { error } = await client.auth.verifyOtp({ email: email.trim(), token, type: "email" });
+  if (error) throw error;
+}

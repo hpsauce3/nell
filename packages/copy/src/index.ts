@@ -50,6 +50,12 @@ export const carer = {
     useDifferentEmail: "Use a different email",
     invalidEmail: "That doesn't look like an email address.",
     failed: "We couldn't send the link. Please try again in a minute.",
+    codeLabel: "Or type the code from the email",
+    codeHint: "Handy if you opened the email on another device.",
+    codeSubmit: "Sign in with code",
+    codeChecking: "Checking…",
+    codeMalformed: "The code is 6 digits.",
+    codeInvalid: "That code didn't work. It may have expired. Ask for a new email.",
   },
   callback: {
     signingIn: "Signing you in…",

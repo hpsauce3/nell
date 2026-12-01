@@ -5,6 +5,8 @@ export {
   parseAuthCallback,
   sendMagicLink,
   exchangeCodeFromUrl,
+  normaliseEmailCode,
+  verifyEmailCode,
   type AuthCallback,
 } from "./auth.js";
 export { getMyCircles, createCircleForCaree, type MyCircle, type NewCircle } from "./circles.js";

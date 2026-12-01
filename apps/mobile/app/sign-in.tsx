@@ -1,8 +1,8 @@
-import { sendMagicLink } from "@nell/api";
+import { normaliseEmailCode, sendMagicLink, verifyEmailCode } from "@nell/api";
 import { carer } from "@nell/copy";
 import { Body, Button, Heading, TextField } from "@nell/ui/native";
 import * as Linking from "expo-linking";
-import { Link } from "expo-router";
+import { Link, router } from "expo-router";
 import { useState } from "react";
 import { Screen } from "../src/components/Screen";
 import { supabase } from "../src/lib/supabase";
@@ -14,6 +14,26 @@ export default function SignIn() {
   const [error, setError] = useState<string>();
   const [sending, setSending] = useState(false);
   const [sentTo, setSentTo] = useState<string>();
+  const [code, setCode] = useState("");
+  const [codeError, setCodeError] = useState<string>();
+  const [checking, setChecking] = useState(false);
+
+  async function signInWithCode() {
+    if (!sentTo) return;
+    if (!normaliseEmailCode(code)) {
+      setCodeError(carer.signIn.codeMalformed);
+      return;
+    }
+    setCodeError(undefined);
+    setChecking(true);
+    try {
+      await verifyEmailCode(supabase, sentTo, code);
+      router.replace("/");
+    } catch {
+      setCodeError(carer.signIn.codeInvalid);
+      setChecking(false);
+    }
+  }
 
   async function send() {
     if (!looksLikeEmail(email)) {
@@ -38,10 +58,33 @@ export default function SignIn() {
       <Screen mode="carer">
         <Heading level="title">{carer.signIn.sentTitle}</Heading>
         <Body>{carer.signIn.sent(sentTo)}</Body>
+        <TextField
+          label={carer.signIn.codeLabel}
+          hint={carer.signIn.codeHint}
+          value={code}
+          onChangeText={setCode}
+          keyboardType="number-pad"
+          autoComplete="one-time-code"
+          textContentType="oneTimeCode"
+          maxLength={12}
+          returnKeyType="done"
+          onSubmitEditing={signInWithCode}
+          error={codeError}
+        />
+        <Button
+          label={checking ? carer.signIn.codeChecking : carer.signIn.codeSubmit}
+          onPress={signInWithCode}
+          disabled={checking}
+          block
+        />
         <Button
           label={carer.signIn.useDifferentEmail}
           variant="quiet"
-          onPress={() => setSentTo(undefined)}
+          onPress={() => {
+            setSentTo(undefined);
+            setCode("");
+            setCodeError(undefined);
+          }}
         />
       </Screen>
     );
