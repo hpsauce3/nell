@@ -30,6 +30,13 @@ Nell is a friendly, voice-first assistant for older people ("carees") and the pe
 7. All strings go through `packages/copy`; screen text and spoken text must match.
 8. UK data residency: don't add a vendor or region outside UK/EU without flagging it.
 
+## Access model (N-003)
+- Helpers in schema `private` (not exposed by the API): `current_person_id`, `circle_role_of`, `is_circle_member`, `is_family`, `is_family_owner`, `is_assigned_agency_staff`, `is_caree_device`, `can_see_person`, `can_see_workspace`.
+- Policies are SELECT-only. All client writes go through SECURITY DEFINER RPC functions that check rules and write `audit_event`.
+- A caree device is identified by `app_metadata.caree_device_id` in its JWT (server-set only; never `user_metadata`) and must not be revoked.
+- Agency staff need all three: the org is an `active` agency member of the circle, they belong to that org, and they are in `agency_assignment`.
+- RLS tests: `supabase/tests/database/rls.test.sql` is an actor × table × circle matrix. Add a column/row there with every new table or role.
+
 ## Working style
 
 - Small PRs, one ticket each (IDs in `docs/HANDOFF.md` §11). Write tests with the change.
