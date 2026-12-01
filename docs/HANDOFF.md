@@ -279,4 +279,5 @@ A check-in at any point moves it to `resolved`. "I need help" starts at `circle_
 - Proxy consent when the caree lacks capacity (family owner vs LPA holder vs agency) — needs legal advice.
 - Managed Supabase vs self-run Postgres on AWS London for large council deals (keep migrations portable).
 - Name check: trademark and app-store availability for "Nell".
+- Email: Brevo (EU) chosen 1 Dec 2026 for sign-in emails through Supabase custom SMTP, replacing Supabase's built-in sender (dev only, ~2 emails/hour). Needs a domain Nell owns; setup in `docs/email.md`.
 - Hosting region: the dev Supabase project is in Ireland (eu-west-1), chosen 1 Dec 2026 for now. Supabase can't change a project's region, so moving to London means a new project and a data migration. Decide before real carees' data goes in.
