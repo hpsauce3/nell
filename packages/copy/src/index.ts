@@ -9,6 +9,9 @@ export const caree = {
     callSomeone: "Call someone",
     done: "Done",
   },
+  task: {
+    ticked: "Ticked off",
+  },
   checkIn: {
     question: "How are you feeling this morning?",
     good: "I'm feeling good",
@@ -27,6 +30,10 @@ export const caree = {
 
 export const carer = {
   tabs: { today: "Today", herDay: "Her day", followUps: "Follow-ups", circle: "Circle" },
+  task: {
+    markDone: "Mark done",
+    done: "Done",
+  },
   status: {
     notYet: (careeLabel: string) => `${careeLabel} hasn't said hello this morning`,
     claimCall: "I'll call her now",

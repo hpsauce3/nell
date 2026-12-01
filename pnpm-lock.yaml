@@ -312,7 +312,23 @@ importers:
 
   packages/domain: {}
 
-  packages/ui: {}
+  packages/ui:
+    devDependencies:
+      '@types/node':
+        specifier: ^22
+        version: 22.20.7
+      '@types/react':
+        specifier: ~19.3.0
+        version: 19.3.3
+      react:
+        specifier: 19.3.0
+        version: 19.3.0
+      react-native:
+        specifier: 0.88.1
+        version: 0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.3)(react@19.3.0)(supports-color@8.1.1)
+      vitest:
+        specifier: ^3
+        version: 3.2.7(@types/node@22.20.7)(lightningcss@1.33.0)(supports-color@8.1.1)(terser@5.51.4)(tsx@4.23.15)
 
   services/nell:
     dependencies:

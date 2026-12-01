@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Bricolage_Grotesque, Lexend } from "next/font/google";
+import "@nell/ui/tokens.css";
 import "./globals.css";
 
 const lexend = Lexend({

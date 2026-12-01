@@ -1,25 +1,30 @@
-:root {
-  --ground: #fbf7f0;
-  --ink: #1f2a2e;
-  --primary: #0e6b5c;
-}
-
+/* Colours and sizes come from @nell/ui/tokens.css (generated from packages/ui/src/tokens.ts). */
 html,
 body {
   margin: 0;
-  background: var(--ground);
-  color: var(--ink);
+  background: var(--nell-ground);
+  color: var(--nell-ink);
   font-family: var(--font-body), system-ui, sans-serif;
-  font-size: 16px;
+  font-size: var(--nell-text-body);
+  line-height: var(--nell-line-height);
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--font-heading), system-ui, sans-serif;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--nell-heading-tracking);
+  margin: 0;
+}
+
+h1 {
+  font-size: var(--nell-text-title);
+}
+
+h2 {
+  font-size: var(--nell-text-heading);
 }
 
 main {
-  padding: 32px;
+  padding: var(--nell-space-xxl);
 }
