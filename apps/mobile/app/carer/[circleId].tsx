@@ -1,0 +1,40 @@
+// Carer "Today" for one circle. Empty until the caree's phone is paired (N-006) and checks in (N-009).
+import { getMyCircles } from "@nell/api";
+import { carer } from "@nell/copy";
+import { Body, Button, Card, Heading } from "@nell/ui/native";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
+import { Screen } from "../../src/components/Screen";
+import { supabase } from "../../src/lib/supabase";
+
+export default function CarerToday() {
+  const { circleId } = useLocalSearchParams<{ circleId: string }>();
+  const [label, setLabel] = useState<string>();
+
+  useEffect(() => {
+    getMyCircles(supabase)
+      .then((circles) => setLabel(circles.find((c) => c.circleId === circleId)?.careeLabel))
+      .catch(() => setLabel(undefined));
+  }, [circleId]);
+
+  async function signOut() {
+    await supabase.auth.signOut();
+    router.replace("/");
+  }
+
+  return (
+    <Screen mode="carer">
+      <Body size="small" color="muted">
+        {carer.tabs.today}
+      </Body>
+      <Heading level="title">{label ?? " "}</Heading>
+      {label ? (
+        <Card>
+          <Body weight="semibold">{carer.today.empty(label)}</Body>
+          <Body color="muted">{carer.today.nextStep(label)}</Body>
+        </Card>
+      ) : null}
+      <Button label={carer.today.signOut} variant="quiet" onPress={signOut} />
+    </Screen>
+  );
+}

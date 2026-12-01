@@ -665,7 +665,14 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      create_circle_for_caree: {
+        Args: {
+          p_caree_label: string
+          p_caree_name: string
+          p_carer_name: string
+        }
+        Returns: string
+      }
     }
     Enums: {
       circle_role: "caree" | "family_owner" | "family" | "agency"

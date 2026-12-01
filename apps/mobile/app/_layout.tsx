@@ -5,6 +5,8 @@ import {
 } from "@expo-google-fonts/bricolage-grotesque";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
+import { SessionProvider } from "../src/lib/session";
 
 export default function RootLayout() {
   const [loaded] = useFonts({
@@ -15,5 +17,10 @@ export default function RootLayout() {
     BricolageGrotesque_700Bold,
   });
   if (!loaded) return null;
-  return <Stack screenOptions={{ headerShown: false }} />;
+  return (
+    <SessionProvider>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false }} />
+    </SessionProvider>
+  );
 }

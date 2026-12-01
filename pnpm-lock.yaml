@@ -193,6 +193,9 @@ importers:
       '@expo-google-fonts/lexend':
         specifier: ^0.4.1
         version: 0.4.1
+      '@nell/api':
+        specifier: workspace:*
+        version: link:../../packages/api
       '@nell/copy':
         specifier: workspace:*
         version: link:../../packages/copy
