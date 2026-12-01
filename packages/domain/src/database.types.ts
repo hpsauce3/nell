@@ -660,6 +660,63 @@ export type Database = {
           },
         ]
       }
+      task_completion: {
+        Row: {
+          circle_id: string
+          day: string
+          done_at: string
+          done_by_device: string | null
+          done_by_person: string | null
+          task_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          circle_id: string
+          day: string
+          done_at?: string
+          done_by_device?: string | null
+          done_by_person?: string | null
+          task_id: string
+        }
+        Update: {
+          circle_id?: string
+          day?: string
+          done_at?: string
+          done_by_device?: string | null
+          done_by_person?: string | null
+          task_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "task_completion_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circle"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_completion_done_by_device_fkey"
+            columns: ["done_by_device"]
+            isOneToOne: false
+            referencedRelation: "caree_device"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_completion_done_by_person_fkey"
+            columns: ["done_by_person"]
+            isOneToOne: false
+            referencedRelation: "person"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "task_completion_task_id_fkey"
+            columns: ["task_id"]
+            isOneToOne: false
+            referencedRelation: "task"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       workspace: {
         Row: {
           created_at: string
@@ -729,6 +786,20 @@ export type Database = {
         }
         Returns: string
       }
+      day_tasks: {
+        Args: { p_circle_id: string; p_day?: string }
+        Returns: {
+          ask_to_tick: boolean
+          done: boolean
+          done_at: string
+          due_at: string
+          repeats: boolean
+          source: Database["public"]["Enums"]["task_source"]
+          source_name: string
+          task_id: string
+          title: string
+        }[]
+      }
       issue_pairing_link: {
         Args: { p_circle_id: string }
         Returns: {
@@ -737,6 +808,10 @@ export type Database = {
         }[]
       }
       redeem_pairing_link: { Args: { p_code: string }; Returns: string }
+      tick_task: {
+        Args: { p_day?: string; p_done?: boolean; p_task_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       circle_role: "caree" | "family_owner" | "family" | "agency"

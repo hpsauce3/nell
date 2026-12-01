@@ -21,4 +21,14 @@ export {
   type PairingLink,
   type CareeHome,
 } from "./pairing.js";
+export {
+  getDayTasks,
+  tickTask,
+  queueTick,
+  applyPending,
+  flushTicks,
+  isPermanentTickError,
+  type DayTask,
+  type PendingTick,
+} from "./day.js";
 export type { Session } from "@supabase/supabase-js";
