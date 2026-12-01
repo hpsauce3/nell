@@ -9,9 +9,9 @@ select tables_are(
   array[
     'person', 'workspace', 'workspace_member', 'circle', 'circle_member', 'agency_assignment',
     'caree_device', 'consent_setting', 'task', 'check_in', 'escalation', 'raised_item',
-    'follow_up', 'conversation', 'audit_event'
+    'follow_up', 'conversation', 'audit_event', 'pairing_link'
   ],
-  'public schema has exactly the Nell tables'
+  'public schema has exactly the Nell tables (pairing_link added in N-006)'
 );
 
 -- Every public table has RLS enabled (non-negotiable 1). Catches future tables too.
