@@ -1,4 +1,4 @@
-import { normaliseEmailCode, sendMagicLink, verifyEmailCode } from "@nell/api";
+import { isEmailRateLimited, normaliseEmailCode, sendMagicLink, verifyEmailCode } from "@nell/api";
 import { carer } from "@nell/copy";
 import { Body, Button, Heading, TextField } from "@nell/ui/native";
 import * as Linking from "expo-linking";
@@ -14,6 +14,8 @@ export default function SignIn() {
   const [error, setError] = useState<string>();
   const [sending, setSending] = useState(false);
   const [sentTo, setSentTo] = useState<string>();
+  // true when the carer chose "I already have a code" (nothing was just sent)
+  const [codeOnly, setCodeOnly] = useState(false);
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState<string>();
   const [checking, setChecking] = useState(false);
@@ -45,9 +47,10 @@ export default function SignIn() {
     try {
       // nell://auth/callback in a build; exp://<host>/--/auth/callback in Expo Go.
       await sendMagicLink(supabase, email, Linking.createURL("auth/callback"));
+      setCodeOnly(false);
       setSentTo(email.trim());
-    } catch {
-      setError(carer.signIn.failed);
+    } catch (e) {
+      setError(isEmailRateLimited(e) ? carer.signIn.rateLimited : carer.signIn.failed);
     } finally {
       setSending(false);
     }
@@ -56,11 +59,13 @@ export default function SignIn() {
   if (sentTo) {
     return (
       <Screen mode="carer">
-        <Heading level="title">{carer.signIn.sentTitle}</Heading>
-        <Body>{carer.signIn.sent(sentTo)}</Body>
+        <Heading level="title">
+          {codeOnly ? carer.signIn.codeTitle : carer.signIn.sentTitle}
+        </Heading>
+        <Body>{codeOnly ? carer.signIn.codeIntro(sentTo) : carer.signIn.sent(sentTo)}</Body>
         <TextField
-          label={carer.signIn.codeLabel}
-          hint={carer.signIn.codeHint}
+          label={codeOnly ? carer.signIn.codeFieldLabel : carer.signIn.codeLabel}
+          hint={codeOnly ? undefined : carer.signIn.codeHint}
           value={code}
           onChangeText={setCode}
           keyboardType="number-pad"
@@ -113,6 +118,20 @@ export default function SignIn() {
         onPress={send}
         disabled={sending}
         block
+      />
+      <Button
+        label={carer.signIn.haveCode}
+        variant="quiet"
+        onPress={() => {
+          // Go straight to the code field for an email we sent earlier; nothing is sent.
+          if (!looksLikeEmail(email)) {
+            setError(carer.signIn.invalidEmail);
+            return;
+          }
+          setError(undefined);
+          setCodeOnly(true);
+          setSentTo(email.trim());
+        }}
       />
       {__DEV__ ? (
         <Link href="/dev/ui" style={{ padding: 12 }}>

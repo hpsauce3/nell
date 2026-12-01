@@ -1,6 +1,11 @@
 import { describe, expect, test } from "vitest";
 import { createNellClient, type NellClient } from "./client.js";
-import { normaliseEmailCode, parseAuthCallback, verifyEmailCode } from "./auth.js";
+import {
+  isEmailRateLimited,
+  normaliseEmailCode,
+  parseAuthCallback,
+  verifyEmailCode,
+} from "./auth.js";
 
 describe("parseAuthCallback", () => {
   test("reads the PKCE code from the app scheme", () => {
@@ -72,5 +77,18 @@ describe("verifyEmailCode", () => {
       auth: { verifyOtp: () => Promise.reject(new Error("should not be called")) },
     } as unknown as NellClient;
     await expect(verifyEmailCode(fake, "a@b.co", "12")).rejects.toThrow(/6 digits/);
+  });
+});
+
+describe("isEmailRateLimited", () => {
+  test("recognises Supabase's rate-limit error by code or status", () => {
+    expect(isEmailRateLimited({ status: 429, code: "over_email_send_rate_limit" })).toBe(true);
+    expect(isEmailRateLimited({ code: "over_email_send_rate_limit" })).toBe(true);
+    expect(isEmailRateLimited({ status: 429 })).toBe(true);
+  });
+  test("ignores other errors", () => {
+    expect(isEmailRateLimited({ status: 400, code: "validation_failed" })).toBe(false);
+    expect(isEmailRateLimited(new Error("network"))).toBe(false);
+    expect(isEmailRateLimited(undefined)).toBe(false);
   });
 });
