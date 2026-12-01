@@ -4,6 +4,8 @@
 export const caree = {
   home: {
     title: "Your day",
+    greeting: (name: string) => `Hello, ${name}.`,
+    nothingYet: "Nothing on your day yet. Your family will add things soon.",
     talkToNell: "Talk to Nell",
     needHelp: "I need help",
     callSomeone: "Call someone",
@@ -11,6 +13,11 @@ export const caree = {
   },
   task: {
     ticked: "Ticked off",
+  },
+  pairing: {
+    settingUp: "Setting up Nell…",
+    failed: "That code didn't work. Please ask your family for a new one.",
+    tryAgain: "Try again",
   },
   checkIn: {
     question: "How are you feeling this morning?",
@@ -86,6 +93,30 @@ export const carer = {
     nextStep: (careeLabel: string) =>
       `Next, you'll send Nell to ${careeLabel}'s phone. Then you'll see how ${careeLabel} is getting on here.`,
     signOut: "Sign out",
+    sendToPhone: (careeLabel: string) => `Send Nell to ${careeLabel}'s phone`,
+  },
+  pair: {
+    title: (careeLabel: string) => `Send Nell to ${careeLabel}'s phone`,
+    step1: (careeLabel: string) => `On ${careeLabel}'s phone, install Nell.`,
+    step2: "Then scan this code with that phone's camera, or send the link.",
+    qrLabel: (careeLabel: string) => `QR code to set up Nell on ${careeLabel}'s phone`,
+    share: "Send the link",
+    shareMessage: (careeLabel: string, link: string, code: string) =>
+      `Here's Nell for ${careeLabel}'s phone. Open this link on that phone: ${link}\nIf asked, the code is ${code}.`,
+    orType: "Or type this code on the phone:",
+    expiry: "This code works once and lasts 24 hours.",
+    newCode: "Make a new code",
+    making: "Making a code…",
+    failed: "We couldn't make a code. Please try again.",
+    done: "Done",
+  },
+  enterCode: {
+    link: "Setting up Nell on someone's phone? Enter their code",
+    title: "Enter the code",
+    intro: "Type the code from the family member who set up Nell.",
+    label: "Code",
+    submit: "Set up this phone",
+    malformed: "The code is 8 letters and numbers, like AB3K-7MQP.",
   },
 } as const;
 

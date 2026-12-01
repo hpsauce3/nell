@@ -41,6 +41,12 @@ set local role authenticated;
 select is((select count(*)::int from public.circle), 0, 'another user cannot see the circles');
 reset role;
 
+-- An anonymous session (a phone mid-pairing) cannot create circles.
+select set_config('request.jwt.claims', '{"role":"authenticated","sub":"d0000000-0000-0000-0000-0000000000d9","is_anonymous":true}', true);
+set local role authenticated;
+select throws_ok($$ select public.create_circle_for_caree('X', 'Y', 'Z') $$, '42501', null, 'an anonymous session cannot create a circle');
+reset role;
+
 -- A caree device cannot create circles.
 select set_config('request.jwt.claims', '{"role":"authenticated","sub":"d0000000-0000-0000-0000-0000000000d1","app_metadata":{"caree_device_id":"40000000-0000-0000-0000-000000000001"}}', true);
 set local role authenticated;

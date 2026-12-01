@@ -4,8 +4,8 @@ import { carer } from "@nell/copy";
 import { Body, Button, Card, Heading } from "@nell/ui/native";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { Screen } from "../../src/components/Screen";
-import { supabase } from "../../src/lib/supabase";
+import { Screen } from "../../../src/components/Screen";
+import { supabase } from "../../../src/lib/supabase";
 
 export default function CarerToday() {
   const { circleId } = useLocalSearchParams<{ circleId: string }>();
@@ -33,6 +33,11 @@ export default function CarerToday() {
         <Card>
           <Body weight="semibold">{carer.today.empty(label)}</Body>
           <Body color="muted">{carer.today.nextStep(label)}</Body>
+          <Button
+            label={carer.today.sendToPhone(label)}
+            onPress={() => router.push(`/carer/${circleId}/pair`)}
+            block
+          />
         </Card>
       ) : null}
       <Button label={carer.today.signOut} variant="quiet" onPress={signOut} />
