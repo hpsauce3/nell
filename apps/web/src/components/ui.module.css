@@ -1,0 +1,116 @@
+.button {
+  min-height: var(--nell-min-target);
+  min-width: var(--nell-min-target);
+  padding: 0 var(--nell-pad);
+  border-radius: var(--nell-radius-button);
+  border: 2px solid transparent;
+  font:
+    600 var(--nell-text-button) / 1.2 var(--font-body),
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.button:focus-visible {
+  outline: 3px solid var(--nell-info);
+  outline-offset: 2px;
+}
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.primary {
+  background: var(--nell-primary);
+  border-color: var(--nell-primary);
+  color: var(--nell-on-primary);
+}
+.primary:hover:not(:disabled) {
+  background: var(--nell-primary-hover);
+}
+.secondary {
+  background: var(--nell-surface);
+  border-color: var(--nell-border-strong);
+  color: var(--nell-primary);
+}
+.secondary:hover:not(:disabled) {
+  background: var(--nell-primary-tint);
+}
+.alert {
+  background: var(--nell-alert);
+  border-color: var(--nell-alert);
+  color: var(--nell-on-primary);
+}
+.alert:hover:not(:disabled) {
+  background: var(--nell-alert-hover);
+}
+.quiet {
+  background: transparent;
+  color: var(--nell-primary);
+}
+.quiet:hover:not(:disabled) {
+  background: var(--nell-warm-surface);
+}
+
+.card {
+  background: var(--nell-surface);
+  border: 1px solid var(--nell-border);
+  border-radius: var(--nell-radius-card);
+  padding: var(--nell-pad);
+  display: grid;
+  gap: calc(var(--nell-pad) / 2);
+}
+.card[data-tone="alert"] {
+  background: var(--nell-alert-tint);
+  border-color: var(--nell-alert-tint);
+}
+.card[data-tone="info"] {
+  background: var(--nell-info-tint);
+  border-color: var(--nell-info-tint);
+}
+
+.pill {
+  display: inline-block;
+  border-radius: var(--nell-radius-pill);
+  padding: 2px 10px;
+  font-size: var(--nell-text-small);
+  font-weight: 600;
+  background: var(--nell-warm-surface);
+  color: var(--nell-muted);
+}
+.pill[data-tone="primary"] {
+  background: var(--nell-primary-tint);
+  color: var(--nell-primary-hover);
+}
+.pill[data-tone="info"] {
+  background: var(--nell-info-tint);
+  color: var(--nell-info);
+}
+.pill[data-tone="alert"] {
+  background: var(--nell-alert-tint);
+  color: var(--nell-alert-text);
+}
+.pill[data-tone="agency"] {
+  background: var(--nell-agency-tint);
+  color: var(--nell-agency);
+}
+
+.taskRow {
+  display: flex;
+  align-items: center;
+  gap: var(--nell-space-md);
+}
+.taskText {
+  flex: 1;
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.time {
+  font-size: var(--nell-text-small);
+  color: var(--nell-muted);
+}
+.title {
+  font-weight: 600;
+}
+.done .title {
+  color: var(--nell-muted);
+}
