@@ -1,15 +1,13 @@
 // Caree mode home: "Your day". Her tasks with who added them and a big Done button; works offline.
 // The check-in card (N-009) and "Call someone" come later; Talk to Nell / I need help are placeholders
 // until the Nell service (Phase 2) and the help escalation (Phase 1).
-import { getCareeHome, type CareeHome, type DayTask } from "@nell/api";
+import type { DayTask } from "@nell/api";
 import { caree } from "@nell/copy";
 import { colors, type Tone } from "@nell/ui";
 import { Body, Button, Card, Heading, Pill, TaskRow } from "@nell/ui/native";
-import { useEffect, useState } from "react";
 import { ActivityIndicator, Alert, View } from "react-native";
 import { Screen } from "../../src/components/Screen";
-import { supabase } from "../../src/lib/supabase";
-import { useYourDay } from "../../src/lib/your-day";
+import { useCareeHome, useYourDay } from "../../src/lib/your-day";
 
 function sourceLabel(t: DayTask): { label: string; tone: Tone } {
   switch (t.source) {
@@ -39,13 +37,7 @@ function timeLabel(iso: string | null, timezone: string): string {
 }
 
 export default function YourDay() {
-  const [home, setHome] = useState<CareeHome | null>();
-
-  useEffect(() => {
-    getCareeHome(supabase)
-      .then(setHome)
-      .catch(() => setHome(null));
-  }, []);
+  const home = useCareeHome();
 
   const timezone = home?.timezone ?? "Europe/London";
   const { tasks, pending, stale, tick } = useYourDay(home?.circleId, timezone);
