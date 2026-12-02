@@ -47,6 +47,8 @@ export {
   formatCheckinBy,
   getRaisedItems,
   watchCircleToday,
+  claimEscalation,
+  resolveEscalation,
   type CheckinState,
   type CheckinStatus,
   type CheckIn,
