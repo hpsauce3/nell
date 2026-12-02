@@ -806,6 +806,18 @@ export type Database = {
           timezone: string
         }[]
       }
+      circle_activity: {
+        Args: { p_before?: string; p_circle_id: string; p_limit?: number }
+        Returns: {
+          action: string
+          actor_label: string
+          at: string
+          by_caree: boolean
+          by_me: boolean
+          id: number
+          object_label: string
+        }[]
+      }
       claim_escalation: { Args: { p_escalation_id: string }; Returns: undefined }
       create_circle_for_caree: {
         Args: {

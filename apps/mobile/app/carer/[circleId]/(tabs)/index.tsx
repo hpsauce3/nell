@@ -203,6 +203,14 @@ export default function CarerToday() {
           block
         />
       ) : null}
+      {circle?.role === "family_owner" ? (
+        <Button
+          label={carer.activity.open}
+          variant="secondary"
+          onPress={() => router.push(`/carer/${circleId}/activity`)}
+          block
+        />
+      ) : null}
       <Button label={carer.today.signOut} variant="quiet" onPress={signOut} />
     </Screen>
   );
