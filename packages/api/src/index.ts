@@ -31,4 +31,14 @@ export {
   type DayTask,
   type PendingTick,
 } from "./day.js";
+export {
+  WEEKDAYS,
+  repeatRule,
+  midSentence,
+  addTask,
+  watchCircleDay,
+  type Weekday,
+  type Repeat,
+  type NewTask,
+} from "./tasks.js";
 export type { Session } from "@supabase/supabase-js";

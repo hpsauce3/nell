@@ -6,6 +6,8 @@ export interface MyCircle {
   role: CircleRole;
   /** What the family calls the caree, e.g. "Mum". */
   careeLabel: string;
+  /** The caree's own name, e.g. "Margaret": what Nell calls her. */
+  careeName: string;
 }
 
 /** Circles the signed-in carer is family in, with the caree's label. RLS does the filtering. */
@@ -32,7 +34,7 @@ export async function getMyCircles(client: NellClient): Promise<MyCircle[]> {
 
   const { data: carees, error: careeError } = await client
     .from("circle_member")
-    .select("circle_id, display_label")
+    .select("circle_id, display_label, person:person_id ( display_name )")
     .in(
       "circle_id",
       mine.map((m) => m.circle_id),
@@ -40,11 +42,20 @@ export async function getMyCircles(client: NellClient): Promise<MyCircle[]> {
     .eq("role", "caree");
   if (careeError) throw careeError;
 
-  const labels = new Map(carees.map((c) => [c.circle_id, c.display_label ?? ""]));
+  const byCircle = new Map(
+    carees.map((c) => {
+      const name = (c.person as { display_name: string } | null)?.display_name ?? "";
+      return [
+        c.circle_id,
+        { label: c.display_label ?? name, name: name || (c.display_label ?? "") },
+      ];
+    }),
+  );
   return mine.map((m) => ({
     circleId: m.circle_id,
     role: m.role,
-    careeLabel: labels.get(m.circle_id) ?? "",
+    careeLabel: byCircle.get(m.circle_id)?.label ?? "",
+    careeName: byCircle.get(m.circle_id)?.name ?? "",
   }));
 }
 

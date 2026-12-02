@@ -1,40 +1,13 @@
 // Caree mode home: "Your day". Her tasks with who added them and a big Done button; works offline.
 // The check-in card (N-009) and "Call someone" come later; Talk to Nell / I need help are placeholders
 // until the Nell service (Phase 2) and the help escalation (Phase 1).
-import type { DayTask } from "@nell/api";
 import { caree } from "@nell/copy";
-import { colors, type Tone } from "@nell/ui";
+import { colors } from "@nell/ui";
 import { Body, Button, Card, Heading, Pill, TaskRow } from "@nell/ui/native";
 import { ActivityIndicator, Alert, View } from "react-native";
 import { Screen } from "../../src/components/Screen";
+import { sourceLabel, timeLabel } from "../../src/lib/task-labels";
 import { useCareeHome, useYourDay } from "../../src/lib/your-day";
-
-function sourceLabel(t: DayTask): { label: string; tone: Tone } {
-  switch (t.source) {
-    case "routine":
-      return { label: caree.taskSource.routine, tone: "neutral" };
-    case "calendar":
-      return { label: caree.taskSource.calendar, tone: "info" };
-    case "carer":
-      return { label: caree.taskSource.carer(t.sourceName ?? ""), tone: "primary" };
-    case "agency":
-      return { label: caree.taskSource.agency(t.sourceName ?? ""), tone: "agency" };
-    case "caree":
-      return { label: caree.taskSource.caree, tone: "neutral" };
-  }
-}
-
-function timeLabel(iso: string | null, timezone: string): string {
-  if (!iso) return caree.home.anytime;
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "numeric",
-    minute: "2-digit",
-    hour12: true,
-    timeZone: timezone,
-  })
-    .format(new Date(iso))
-    .replace(" ", "");
-}
 
 export default function YourDay() {
   const home = useCareeHome();

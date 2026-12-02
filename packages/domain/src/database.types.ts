@@ -778,6 +778,18 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      add_task: {
+        Args: {
+          p_ask_to_tick?: boolean
+          p_circle_id: string
+          p_due_at?: string
+          p_notify_if_missed?: boolean
+          p_repeat_rule?: string
+          p_spoken_reminder?: string
+          p_title: string
+        }
+        Returns: string
+      }
       create_circle_for_caree: {
         Args: {
           p_caree_label: string

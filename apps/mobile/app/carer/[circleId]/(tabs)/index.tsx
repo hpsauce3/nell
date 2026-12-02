@@ -2,13 +2,14 @@
 import { getMyCircles } from "@nell/api";
 import { carer } from "@nell/copy";
 import { Body, Button, Card, Heading } from "@nell/ui/native";
-import { router, useLocalSearchParams } from "expo-router";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
-import { Screen } from "../../../src/components/Screen";
-import { supabase } from "../../../src/lib/supabase";
+import { Screen } from "../../../../src/components/Screen";
+import { useCircleId } from "../../../../src/lib/circle";
+import { supabase } from "../../../../src/lib/supabase";
 
 export default function CarerToday() {
-  const { circleId } = useLocalSearchParams<{ circleId: string }>();
+  const circleId = useCircleId();
   const [label, setLabel] = useState<string>();
 
   useEffect(() => {
