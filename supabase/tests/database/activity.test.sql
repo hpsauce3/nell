@@ -30,7 +30,7 @@ insert into public.person (id, auth_user_id, display_name) values
   ('10000000-0000-0000-0000-000000000009', 'a0000000-0000-0000-0000-0000000000a9', 'Fiona');
 
 create temp table t (k text primary key, v text);
-grant all on t to authenticated;
+grant all on t to authenticated, anon;
 
 select set_config('request.jwt.claims', '{"role":"authenticated","sub":"a0000000-0000-0000-0000-0000000000a2"}', true);
 set local role authenticated;
