@@ -31,6 +31,13 @@ export const caree = {
     okay: "I'm okay",
     low: "Not so good",
     saidHello: (carerName: string) => `You've said hello. ${carerName} can see.`,
+    shareAsk: (carerName: string) =>
+      `I'm sorry you're not feeling great. Shall I let ${carerName} know?`,
+    shareYes: (carerName: string) => `Yes, tell ${carerName}`,
+    shareNo: "No, thank you",
+    lowShared: (carerName: string) => `I've let ${carerName} know. Take it easy today.`,
+    lowKept: "That's fine. I won't say anything. Take it easy today.",
+    savedOffline: "Saved on this phone. It will be sent when you're back online.",
   },
   taskSource: {
     routine: "Every day",
@@ -50,6 +57,17 @@ export const carer = {
   status: {
     notYet: (careeLabel: string) => `${careeLabel} hasn't said hello this morning`,
     claimCall: "I'll call her now",
+    checkedIn: (careeLabel: string, time: string, mood: "good" | "okay" | "low") =>
+      `${careeLabel} said hello at ${time}: ${
+        mood === "good" ? "feeling good" : mood === "okay" ? "doing okay" : "not feeling so good"
+      }.`,
+    waiting: (careeLabel: string, by: string) => `${careeLabel} usually says hello by ${by}.`,
+    missedDetail: (by: string) => `The check-in time was ${by}.`,
+  },
+  raised: {
+    heading: "Things to know",
+    lowMood: (careeName: string) => `${careeName} isn't feeling so good this morning.`,
+    sharedBy: (careeLabel: string) => `${careeLabel} said you could know`,
   },
   signIn: {
     title: "Welcome to Nell",

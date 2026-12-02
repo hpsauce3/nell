@@ -5,7 +5,9 @@ import { caree } from "@nell/copy";
 import { colors } from "@nell/ui";
 import { Body, Button, Card, Heading, Pill, TaskRow } from "@nell/ui/native";
 import { ActivityIndicator, Alert, View } from "react-native";
+import { CheckInCard } from "../../src/components/CheckInCard";
 import { Screen } from "../../src/components/Screen";
+import { useCheckIn } from "../../src/lib/check-in";
 import { sourceLabel, timeLabel } from "../../src/lib/task-labels";
 import { useCareeHome, useYourDay } from "../../src/lib/your-day";
 
@@ -14,6 +16,7 @@ export default function YourDay() {
 
   const timezone = home?.timezone ?? "Europe/London";
   const { tasks, pending, stale, tick } = useYourDay(home?.circleId, timezone);
+  const checkIn = useCheckIn(home?.circleId, timezone);
 
   const soon = () => Alert.alert(caree.home.comingSoon);
   const footer = (
@@ -61,6 +64,16 @@ export default function YourDay() {
     <Screen mode="caree" footer={footer}>
       {home ? <Body color="muted">{caree.home.greeting(home.careeName)}</Body> : null}
       <Heading level="title">{caree.home.title}</Heading>
+
+      {home && checkIn.answered !== undefined ? (
+        <CheckInCard
+          answered={checkIn.answered}
+          waiting={checkIn.waiting}
+          carerLabel={home.carerLabel}
+          careeName={home.careeName}
+          onSubmit={checkIn.submit}
+        />
+      ) : null}
 
       {pending > 0 ? <Pill label={caree.home.savedOffline} tone="info" /> : null}
       {stale && pending === 0 ? <Pill label={caree.home.couldNotLoad} tone="neutral" /> : null}

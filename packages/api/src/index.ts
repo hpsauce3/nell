@@ -41,4 +41,15 @@ export {
   type Repeat,
   type NewTask,
 } from "./tasks.js";
+export {
+  getCheckinStatus,
+  submitCheckIn,
+  formatCheckinBy,
+  getRaisedItems,
+  watchCircleToday,
+  type CheckinState,
+  type CheckinStatus,
+  type CheckIn,
+  type RaisedItem,
+} from "./checkin.js";
 export type { Session } from "@supabase/supabase-js";
