@@ -40,7 +40,7 @@ function timeOf(at: string, timeZone: string): string {
     timeZone,
   })
     .format(new Date(at))
-    .replace(" ", "");
+    .replace(/\s/g, "");
 }
 
 export default function Activity() {
@@ -125,6 +125,7 @@ export default function Activity() {
                       who: who(i),
                       careeLabel: label,
                       byCaree: i.byCaree,
+                      byMe: i.byMe,
                       task: i.objectLabel,
                     })}
                   </Body>

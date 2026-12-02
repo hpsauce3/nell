@@ -103,6 +103,7 @@ export const carer = {
       who: string;
       careeLabel: string;
       byCaree: boolean;
+      byMe: boolean;
       task: string | null;
     }): string => {
       const task = a.task ? `"${a.task}"` : "a task";
@@ -132,7 +133,9 @@ export const carer = {
         case "escalation_circle_alerted":
           return "Nell let the family know";
         case "escalation_claimed":
-          return `${a.who} said they'd call ${a.careeLabel}`;
+          return a.byMe
+            ? `You said you'd call ${a.careeLabel}`
+            : `${a.who} said they'd call ${a.careeLabel}`;
         case "escalation_resolved":
           return a.byCaree
             ? `${a.careeLabel} said hello, so Nell stood everyone down`

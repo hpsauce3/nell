@@ -36,7 +36,8 @@ create trigger audit_actor_from_device
   before insert on public.audit_event
   for each row execute function private.audit_actor_from_device();
 
--- Earlier phone actions get their actor too (they are marked "(caree phone)" in reason, or are pairings).
+-- Earlier phone actions get their actor too (marked "(caree phone)" in reason, pairings, sharing at
+-- check-in, and alerts closed by a late check-in).
 update public.audit_event a
    set actor_id = c.caree_id
   from public.circle c
@@ -44,7 +45,8 @@ update public.audit_event a
    and a.actor_id is null
    and (a.action = 'pair_device'
         or (a.action in ('tick_task', 'untick_task', 'check_in') and a.reason like '%(caree phone)%')
-        or a.action = 'raise_item');
+        or a.action = 'raise_item'
+        or (a.action = 'escalation_resolved' and a.reason = 'late check-in'));
 
 -- ---------------------------------------------------------------------------
 -- circle_activity — the owner's "who did what", newest first, a page at a time.
