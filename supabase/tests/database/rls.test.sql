@@ -182,6 +182,11 @@ select id, current_date, circle_id from public.task
 where circle_id in ('30000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000002')
   and title = 'Tablets';
 
+insert into public.notification (circle_id, recipient_person_id, recipient_device_id, kind) values
+  ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000002', null, 'missed_checkin_alert'),
+  ('30000000-0000-0000-0000-000000000001', null, '40000000-0000-0000-0000-000000000001', 'checkin_nudge'),
+  ('30000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000009', null, 'missed_checkin_alert');
+
 -- ---------------------------------------------------------------------------
 -- Actors
 -- ---------------------------------------------------------------------------
@@ -204,43 +209,44 @@ insert into tests.actor (name, claims) values
 -- ---------------------------------------------------------------------------
 -- Expected visible row counts: actor × table × circle
 -- Columns: circle, circle_member, agency_assignment, caree_device, consent_setting, task,
---          check_in, escalation, raised_item, follow_up, audit_event, pairing_link, task_completion
--- Fixture totals    A: 1 5 2 2 4 5 1 2 1 1 2 1 1     B: 1 2 1 1 1 1 1 1 1 1 1 1 1
+--          check_in, escalation, raised_item, follow_up, audit_event, pairing_link, task_completion,
+--          notification (recipients only: Sarah and the phone in A, Fiona in B)
+-- Fixture totals    A: 1 5 2 2 4 5 1 2 1 1 2 1 1 2     B: 1 2 1 1 1 1 1 1 1 1 1 1 1 1
 -- ---------------------------------------------------------------------------
 create temp table t_matrix (actor text, circle text, counts int[]);
 insert into t_matrix values
-  --                    cir cm  aa  dev con task chk esc rai fu  aud pair done
-  ('sarah',    'A', '{1,  5,  2,  0,  4,  5,   1,  2,  1,  1,  2,  1,  1}'),
-  ('sarah',    'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('tom',      'A', '{1,  5,  2,  0,  4,  5,   1,  2,  1,  1,  0,  1,  1}'),
-  ('tom',      'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('alice',    'A', '{1,  0,  1,  0,  0,  2,   1,  2,  0,  0,  0,  0,  1}'),
-  ('alice',    'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('bob',      'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('bob',      'B', '{0,  0,  1,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('olivia',   'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  1,  0,  0}'),
-  ('olivia',   'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('carl',     'A', '{0,  0,  1,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('carl',     'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('fiona',    'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('fiona',    'B', '{1,  2,  1,  0,  1,  1,   1,  1,  1,  1,  1,  1,  1}'),
-  ('stranger', 'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('stranger', 'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('device',   'A', '{1,  5,  0,  1,  4,  5,   1,  0,  0,  0,  0,  0,  1}'),
-  ('device',   'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('revoked',  'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('revoked',  'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('spoofer',  'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('spoofer',  'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('anon',     'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}'),
-  ('anon',     'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0}');
+  --                    cir cm  aa  dev con task chk esc rai fu  aud pair done note
+  ('sarah',    'A', '{1,  5,  2,  0,  4,  5,   1,  2,  1,  1,  2,  1,  1,  1}'),
+  ('sarah',    'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('tom',      'A', '{1,  5,  2,  0,  4,  5,   1,  2,  1,  1,  0,  1,  1,  0}'),
+  ('tom',      'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('alice',    'A', '{1,  0,  1,  0,  0,  2,   1,  2,  0,  0,  0,  0,  1,  0}'),
+  ('alice',    'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('bob',      'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('bob',      'B', '{0,  0,  1,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('olivia',   'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  1,  0,  0,  0}'),
+  ('olivia',   'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('carl',     'A', '{0,  0,  1,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('carl',     'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('fiona',    'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('fiona',    'B', '{1,  2,  1,  0,  1,  1,   1,  1,  1,  1,  1,  1,  1,  1}'),
+  ('stranger', 'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('stranger', 'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('device',   'A', '{1,  5,  0,  1,  4,  5,   1,  0,  0,  0,  0,  0,  1,  1}'),
+  ('device',   'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('revoked',  'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('revoked',  'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('spoofer',  'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('spoofer',  'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('anon',     'A', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}'),
+  ('anon',     'B', '{0,  0,  0,  0,  0,  0,   0,  0,  0,  0,  0,  0,  0,  0}');
 
 insert into tests.expect (actor, tbl, circle, n)
 select m.actor, t.tbl, m.circle, m.counts[t.i]
 from t_matrix m
 cross join unnest(array['circle', 'circle_member', 'agency_assignment', 'caree_device',
                         'consent_setting', 'task', 'check_in', 'escalation', 'raised_item',
-                        'follow_up', 'audit_event', 'pairing_link', 'task_completion']) with ordinality as t(tbl, i);
+                        'follow_up', 'audit_event', 'pairing_link', 'task_completion', 'notification']) with ordinality as t(tbl, i);
 
 insert into tests.expect_names (actor, tbl, names) values
   ('sarah',    'person',    '{Alice,Carl,Margaret,Sarah,Tom}'),

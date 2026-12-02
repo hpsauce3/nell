@@ -359,8 +359,10 @@ export type Database = {
         Row: {
           circle_id: string
           claimed_by: string | null
+          day: string | null
           id: string
           kind: string
+          next_step_at: string | null
           outcome: string | null
           resolved_at: string | null
           started_at: string
@@ -795,11 +797,16 @@ export type Database = {
         Returns: {
           checked_in_at: string
           checkin_by: string
+          claimed_by_label: string
+          claimed_by_me: boolean
+          escalation_id: string
+          escalation_state: Database["public"]["Enums"]["escalation_state"]
           mood: Database["public"]["Enums"]["mood"]
           state: string
           timezone: string
         }[]
       }
+      claim_escalation: { Args: { p_escalation_id: string }; Returns: undefined }
       create_circle_for_caree: {
         Args: {
           p_caree_label: string
@@ -830,6 +837,10 @@ export type Database = {
         }[]
       }
       redeem_pairing_link: { Args: { p_code: string }; Returns: string }
+      resolve_escalation: {
+        Args: { p_escalation_id: string; p_outcome: string }
+        Returns: undefined
+      }
       submit_check_in: {
         Args: {
           p_low_title?: string

@@ -1,4 +1,4 @@
-import type { Mood } from "@nell/domain";
+import type { EscalationState, Mood } from "@nell/domain";
 import type { NellClient } from "./client.js";
 
 export type CheckinState = "checked_in" | "waiting" | "missed";
@@ -10,6 +10,14 @@ export interface CheckinStatus {
   /** "09:15:00", the circle's check-in window. */
   checkinBy: string;
   timezone: string;
+  /** Today's missed-check-in escalation, if there is one. */
+  escalation: {
+    id: string;
+    state: EscalationState;
+    /** Who said "I'll call her now" (as the caree calls them). */
+    claimedBy: string | null;
+    claimedByMe: boolean;
+  } | null;
 }
 
 export async function getCheckinStatus(
@@ -26,6 +34,14 @@ export async function getCheckinStatus(
     checkedInAt: row.checked_in_at ?? null,
     checkinBy: row.checkin_by,
     timezone: row.timezone,
+    escalation: row.escalation_id
+      ? {
+          id: row.escalation_id,
+          state: row.escalation_state,
+          claimedBy: row.claimed_by_label ?? null,
+          claimedByMe: !!row.claimed_by_me,
+        }
+      : null,
   };
 }
 
@@ -84,7 +100,26 @@ export async function getRaisedItems(client: NellClient, circleId: string): Prom
   }));
 }
 
-/** Call onChange when a check-in or raised item changes in this circle. Returns a stop function. */
+/** "I'll call her now": first carer to claim it owns it; the others are told. */
+export async function claimEscalation(client: NellClient, escalationId: string): Promise<void> {
+  const { error } = await client.rpc("claim_escalation", { p_escalation_id: escalationId });
+  if (error) throw error;
+}
+
+/** Record how it ended (from @nell/copy, e.g. "She's fine"). */
+export async function resolveEscalation(
+  client: NellClient,
+  escalationId: string,
+  outcome: string,
+): Promise<void> {
+  const { error } = await client.rpc("resolve_escalation", {
+    p_escalation_id: escalationId,
+    p_outcome: outcome,
+  });
+  if (error) throw error;
+}
+
+/** Call onChange when a check-in, raised item or escalation changes in this circle. Returns a stop function. */
 export function watchCircleToday(
   client: NellClient,
   circleId: string,

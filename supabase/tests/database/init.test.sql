@@ -9,7 +9,7 @@ select tables_are(
   array[
     'person', 'workspace', 'workspace_member', 'circle', 'circle_member', 'agency_assignment',
     'caree_device', 'consent_setting', 'task', 'check_in', 'escalation', 'raised_item',
-    'follow_up', 'conversation', 'audit_event', 'pairing_link', 'task_completion'
+    'follow_up', 'conversation', 'audit_event', 'pairing_link', 'task_completion', 'notification'
   ],
   'public schema has exactly the Nell tables (pairing_link added in N-006)'
 );

@@ -64,6 +64,26 @@ export const carer = {
     waiting: (careeLabel: string, by: string) => `${careeLabel} usually says hello by ${by}.`,
     missedDetail: (by: string) => `The check-in time was ${by}.`,
   },
+  escalation: {
+    nudged: (careeLabel: string) => `Nell has reminded ${careeLabel}.`,
+    alerted: "Nell has let everyone in the family know.",
+    claim: (careeLabel: string) => `I'll call ${careeLabel} now`,
+    youAreCalling: (careeLabel: string) => `You're calling ${careeLabel}.`,
+    someoneCalling: (claimer: string, careeLabel: string) => `${claimer} is calling ${careeLabel}.`,
+    isFine: (careeLabel: string) => `${careeLabel} is fine`,
+    sorted: (outcome: string) => `Sorted: ${outcome}`,
+    claimFailed: "Someone else has just said they'll call. Pull down to refresh.",
+    ifWorried: (careeLabel: string) =>
+      `If you can't reach ${careeLabel} and you're worried, call 999.`,
+  },
+  notifications: {
+    checkinNudge: "Good morning. Nell would love to hear how you are.",
+    missedCheckinAlert: (careeLabel: string) => `${careeLabel} hasn't said hello this morning.`,
+    escalationClaimed: (claimer: string, careeLabel: string) =>
+      `${claimer} is calling ${careeLabel}.`,
+    escalationResolved: (careeLabel: string) => `${careeLabel} is fine.`,
+    checkedInLate: (careeLabel: string) => `${careeLabel} has said hello.`,
+  },
   raised: {
     heading: "Things to know",
     lowMood: (careeName: string) => `${careeName} isn't feeling so good this morning.`,
