@@ -54,4 +54,5 @@ export {
   type CheckIn,
   type RaisedItem,
 } from "./checkin.js";
+export { getCircleActivity, groupByDay, ACTIVITY_PAGE, type ActivityItem } from "./activity.js";
 export type { Session } from "@supabase/supabase-js";

@@ -372,8 +372,10 @@ export type Database = {
         Insert: {
           circle_id: string
           claimed_by?: string | null
+          day?: string | null
           id?: string
           kind: string
+          next_step_at?: string | null
           outcome?: string | null
           resolved_at?: string | null
           started_at?: string
@@ -382,8 +384,10 @@ export type Database = {
         Update: {
           circle_id?: string
           claimed_by?: string | null
+          day?: string | null
           id?: string
           kind?: string
+          next_step_at?: string | null
           outcome?: string | null
           resolved_at?: string | null
           started_at?: string
@@ -455,6 +459,75 @@ export type Database = {
             columns: ["raised_item_id"]
             isOneToOne: false
             referencedRelation: "raised_item"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      notification: {
+        Row: {
+          circle_id: string
+          created_at: string
+          escalation_id: string | null
+          id: string
+          kind: string
+          params: NonNullable<Json>
+          read_at: string | null
+          recipient_device_id: string | null
+          recipient_person_id: string | null
+          sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          circle_id: string
+          created_at?: string
+          escalation_id?: string | null
+          id?: string
+          kind: string
+          params?: NonNullable<Json>
+          read_at?: string | null
+          recipient_device_id?: string | null
+          recipient_person_id?: string | null
+          sent_at?: string | null
+        }
+        Update: {
+          circle_id?: string
+          created_at?: string
+          escalation_id?: string | null
+          id?: string
+          kind?: string
+          params?: NonNullable<Json>
+          read_at?: string | null
+          recipient_device_id?: string | null
+          recipient_person_id?: string | null
+          sent_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notification_circle_id_fkey"
+            columns: ["circle_id"]
+            isOneToOne: false
+            referencedRelation: "circle"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_escalation_id_fkey"
+            columns: ["escalation_id"]
+            isOneToOne: false
+            referencedRelation: "escalation"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_recipient_device_id_fkey"
+            columns: ["recipient_device_id"]
+            isOneToOne: false
+            referencedRelation: "caree_device"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "notification_recipient_person_id_fkey"
+            columns: ["recipient_person_id"]
+            isOneToOne: false
+            referencedRelation: "person"
             referencedColumns: ["id"]
           },
         ]
@@ -804,6 +877,18 @@ export type Database = {
           mood: Database["public"]["Enums"]["mood"]
           state: string
           timezone: string
+        }[]
+      }
+      circle_activity: {
+        Args: { p_before?: string; p_circle_id: string; p_limit?: number }
+        Returns: {
+          action: string
+          actor_label: string
+          at: string
+          by_caree: boolean
+          by_me: boolean
+          id: number
+          object_label: string
         }[]
       }
       claim_escalation: { Args: { p_escalation_id: string }; Returns: undefined }

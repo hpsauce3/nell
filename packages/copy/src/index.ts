@@ -84,6 +84,67 @@ export const carer = {
     escalationResolved: (careeLabel: string) => `${careeLabel} is fine.`,
     checkedInLate: (careeLabel: string) => `${careeLabel} has said hello.`,
   },
+  activity: {
+    open: "Who did what",
+    title: "Who did what",
+    intro: (careeLabel: string) =>
+      `Everything done in ${careeLabel}'s circle, newest first. Only you can see this.`,
+    empty: "Nothing has happened yet.",
+    failed: "Couldn't load this.",
+    retry: "Try again",
+    older: "Show older",
+    today: "Today",
+    yesterday: "Yesterday",
+    you: "You",
+    nell: "Nell",
+    /** One line. `who` is already "You", "Nell" or a label; `task` is the task's title. */
+    line: (a: {
+      action: string;
+      who: string;
+      careeLabel: string;
+      byCaree: boolean;
+      byMe: boolean;
+      task: string | null;
+    }): string => {
+      const task = a.task ? `"${a.task}"` : "a task";
+      switch (a.action) {
+        case "create_circle":
+          return `${a.who} set up ${a.careeLabel}'s circle`;
+        case "issue_pairing_link":
+          return `${a.who} made a code for ${a.careeLabel}'s phone`;
+        case "pair_device":
+          return `Nell was set up on ${a.careeLabel}'s phone`;
+        case "add_task":
+          return `${a.who} added ${task}`;
+        case "tick_task":
+          return `${a.who} ticked off ${task}`;
+        case "untick_task":
+          return `${a.who} unticked ${task}`;
+        case "check_in":
+          return `${a.who} said hello`;
+        case "raise_item":
+          return `${a.careeLabel} said the family could know how they're feeling`;
+        case "escalation_waiting":
+          return `Nell noticed ${a.careeLabel} hadn't said hello yet`;
+        case "escalation_nudged":
+          return `Nell reminded ${a.careeLabel} to say hello`;
+        case "escalation_called":
+          return `Nell would have rung ${a.careeLabel} (calls aren't set up yet)`;
+        case "escalation_circle_alerted":
+          return "Nell let the family know";
+        case "escalation_claimed":
+          return a.byMe
+            ? `You said you'd call ${a.careeLabel}`
+            : `${a.who} said they'd call ${a.careeLabel}`;
+        case "escalation_resolved":
+          return a.byCaree
+            ? `${a.careeLabel} said hello, so Nell stood everyone down`
+            : `${a.who} said ${a.careeLabel} is fine`;
+        default:
+          return `${a.who} made a change`;
+      }
+    },
+  },
   raised: {
     heading: "Things to know",
     lowMood: (careeName: string) => `${careeName} isn't feeling so good this morning.`,
