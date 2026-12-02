@@ -64,6 +64,8 @@ export interface CareeHome {
   careeName: string;
   /** The circle's timezone, e.g. "Europe/London", for working out "today". */
   timezone: string;
+  /** What she calls her main carer (the family owner), e.g. "Sarah", for "Sarah can see". */
+  carerLabel: string;
 }
 
 /** On a paired phone: its circle and the caree's names (RLS limits it to that one circle). */
@@ -78,6 +80,13 @@ export async function getCareeHome(client: NellClient): Promise<CareeHome | null
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
+  const { data: owner } = await client
+    .from("circle_member")
+    .select("display_label")
+    .eq("circle_id", data.circle_id)
+    .eq("role", "family_owner")
+    .limit(1)
+    .maybeSingle();
   const person = data.person as { display_name: string } | null;
   const circle = data.circle as { timezone: string } | null;
   return {
@@ -85,5 +94,6 @@ export async function getCareeHome(client: NellClient): Promise<CareeHome | null
     careeLabel: data.display_label ?? person?.display_name ?? "",
     careeName: person?.display_name ?? data.display_label ?? "",
     timezone: circle?.timezone ?? "Europe/London",
+    carerLabel: owner?.display_label ?? "",
   };
 }

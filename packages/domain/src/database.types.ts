@@ -790,6 +790,16 @@ export type Database = {
         }
         Returns: string
       }
+      checkin_status: {
+        Args: { p_circle_id: string }
+        Returns: {
+          checked_in_at: string
+          checkin_by: string
+          mood: Database["public"]["Enums"]["mood"]
+          state: string
+          timezone: string
+        }[]
+      }
       create_circle_for_caree: {
         Args: {
           p_caree_label: string
@@ -820,6 +830,14 @@ export type Database = {
         }[]
       }
       redeem_pairing_link: { Args: { p_code: string }; Returns: string }
+      submit_check_in: {
+        Args: {
+          p_low_title?: string
+          p_mood: Database["public"]["Enums"]["mood"]
+          p_share_low?: boolean
+        }
+        Returns: string
+      }
       tick_task: {
         Args: { p_day?: string; p_done?: boolean; p_task_id: string }
         Returns: undefined
